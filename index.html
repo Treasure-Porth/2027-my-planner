@@ -1,1123 +1,1119 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>মেহুল | Mehul Jewellery</title>
-
-<style>
-:root {
-  --cream: #f6eddf;
-  --paper: #fffaf1;
-  --brown: #493025;
-  --deep: #302017;
-  --terracotta: #a45135;
-  --clay: #d7b99b;
-  --olive: #686344;
-  --gold: #b18b52;
-}
-
-* { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  margin: 0;
-  background: var(--cream);
-  color: var(--brown);
-  font-family: Georgia, serif;
-}
-
-header {
-  position: relative;
-  overflow: hidden;
-  text-align: center;
-  padding: 38px 15px 30px;
-  color: var(--cream);
-  background:
-    linear-gradient(rgba(48,32,23,.92),rgba(48,32,23,.92)),
-    repeating-linear-gradient(
-      45deg,
-      #79543b 0 3px,
-      #503625 3px 7px
-    );
-  border-bottom: 5px solid var(--gold);
-}
-
-header::before,
-header::after {
-  content: "❋";
-  position: absolute;
-  top: 25px;
-  color: #c69d67;
-  font-size: 35px;
-  opacity: .65;
-}
-
-header::before { left: 22px; }
-header::after { right: 22px; }
-
-.logo {
-  font-size: 49px;
-  letter-spacing: 5px;
-  margin: 0;
-}
-
-.tagline {
-  font-size: 11px;
-  letter-spacing: 4px;
-  color: #e8d2b3;
-  margin: 8px 0;
-}
-
-.header-bengali {
-  color: #e5c49a;
-  font-size: 14px;
-}
-
-.promo {
-  text-align: center;
-  background: var(--terracotta);
-  color: white;
-  padding: 12px 8px;
-  font-size: 13px;
-  letter-spacing: 1px;
-}
-
-nav {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px 21px;
-  padding: 15px 10px;
-  border-bottom: 1px solid var(--clay);
-  background: var(--cream);
-}
-
-nav a {
-  color: var(--brown);
-  text-decoration: none;
-  font-size: 13px;
-}
-
-nav a:hover { color: var(--terracotta); }
-
-.hero {
-  position: relative;
-  text-align: center;
-  padding: 65px 18px 55px;
-  background:
-    radial-gradient(ellipse at center, #ead8c2 0%, #f6eddf 70%);
-}
-
-.hero::before {
-  content: "❁  ❖  ❁";
-  display: block;
-  color: var(--terracotta);
-  letter-spacing: 8px;
-  font-size: 20px;
-  margin-bottom: 18px;
-}
-
-.hero h1 {
-  font-size: 30px;
-  font-weight: normal;
-  line-height: 1.5;
-  margin: 0;
-}
-
-.hero p {
-  line-height: 1.8;
-  font-size: 14px;
-}
-
-.button {
-  display: inline-block;
-  background: var(--brown);
-  color: white;
-  padding: 12px 22px;
-  text-decoration: none;
-  margin-top: 12px;
-  font-size: 12px;
-  letter-spacing: 1px;
-}
-
-.section {
-  padding: 35px 16px;
-  scroll-margin-top: 15px;
-}
-
-.section h2 {
-  text-align: center;
-  font-size: 27px;
-  font-weight: normal;
-  color: var(--brown);
-}
-
-.section-subtitle {
-  text-align: center;
-  font-size: 13px;
-  color: var(--olive);
-  margin-top: -10px;
-}
-
-.decoration {
-  text-align: center;
-  color: var(--terracotta);
-  font-size: 20px;
-  letter-spacing: 8px;
-  margin: 12px 0 25px;
-}
-
-.categories {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0,1fr));
-  gap: 12px;
-  max-width: 700px;
-  margin: 25px auto;
-}
-
-.category {
-  position: relative;
-  overflow: hidden;
-  background: #e9d8c4;
-  text-align: center;
-  padding: 27px 8px;
-  text-decoration: none;
-  color: var(--brown);
-  font-size: 17px;
-  border: 1px solid #d5bda2;
-}
-
-.category::after {
-  content: "❖";
-  display: block;
-  color: var(--terracotta);
-  font-size: 17px;
-  margin-top: 8px;
-}
-
-.category:hover {
-  background: #dfc5a9;
-}
-
-.products {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0,1fr));
-  gap: 15px;
-  max-width: 950px;
-  margin: 25px auto;
-}
-
-.product {
-  background: var(--paper);
-  padding: 9px;
-  text-align: center;
-  border: 1px solid #e2d1bb;
-  box-shadow: 0 3px 12px rgba(64,39,24,.06);
-}
-
-.photo-wrap {
-  position: relative;
-  overflow: hidden;
-  background: #e9dcc9;
-  aspect-ratio: 1 / 1;
-}
-
-.product img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  cursor: zoom-in;
-  transition: transform .3s ease;
-}
-
-.product img:hover {
-  transform: scale(1.04);
-}
-
-.sold-out {
-  position: absolute;
-  top: 12px;
-  left: 0;
-  background: #000;
-  color: #fff;
-  padding: 7px 12px;
-  font-family: Arial, sans-serif;
-  font-size: 11px;
-  letter-spacing: 1px;
-  z-index: 2;
-}
-
-.product h3 {
-  font-weight: normal;
-  font-size: 16px;
-  margin: 12px 0 5px;
-}
-
-.price {
-  font-weight: bold;
-  font-size: 14px;
-  color: var(--terracotta);
-}
-
-.status {
-  font-size: 12px;
-  color: var(--olive);
-}
-
-.add-cart {
-  display: block;
-  width: 100%;
-  background: var(--brown);
-  color: white;
-  border: none;
-  padding: 11px;
-  margin-top: 8px;
-  font-family: Georgia, serif;
-  font-size: 12px;
-  letter-spacing: 1px;
-  cursor: pointer;
-}
-
-.add-cart:disabled {
-  background: #777;
-  cursor: not-allowed;
-}
-
-.cart-count {
-  position: fixed;
-  top: 16px;
-  right: 16px;
-  z-index: 10;
-  padding: 11px 16px;
-  background: var(--paper);
-  color: var(--brown);
-  border: 1px solid var(--gold);
-  box-shadow: 0 3px 12px rgba(48,32,23,.2);
-  font-size: 13px;
-  text-decoration: none;
-}
-
-.cart-count[hidden] {
-  display: none;
-}
-
-.cart-count:hover {
-  background: var(--cream);
-}
-
-.coming-soon {
-  text-align: center;
-  color: var(--olive);
-  padding: 30px 10px;
-}
-
-.cart-section {
-  background: var(--paper);
-  padding: 20px;
-  max-width: 850px;
-  margin: 25px auto;
-  border: 1px solid #ddcbbb;
-}
-
-.cart-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 0;
-  border-bottom: 1px solid #ddcbbb;
-  font-size: 14px;
-}
-
-.cart-controls button {
-  background: var(--brown);
-  color: white;
-  border: none;
-  padding: 5px 10px;
-  cursor: pointer;
-  margin: 2px;
-}
-
-.cart-total {
-  text-align: right;
-  font-weight: bold;
-  font-size: 20px;
-  margin-top: 20px;
-}
-
-#order-form {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-top: 20px;
-}
-
-#order-form label {
-  font-size: 14px;
-  font-weight: bold;
-}
-
-#order-form input,
-#order-form textarea,
-#order-form select {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #ddcbbb;
-  background: #fffdf9;
-  color: var(--brown);
-  font-family: Georgia, serif;
-  font-size: 14px;
-  border-radius: 3px;
-}
-
-#order-form textarea {
-  min-height: 90px;
-  resize: vertical;
-}
-
-#order-form input:focus,
-#order-form textarea:focus,
-#order-form select:focus {
-  outline: 1px solid var(--terracotta);
-}
-
-.checkout {
-  background: var(--terracotta);
-  color: white;
-  border: none;
-  padding: 13px 20px;
-  width: 100%;
-  margin-top: 15px;
-  font-family: Georgia, serif;
-  font-size: 15px;
-  cursor: pointer;
-}
-
-.checkout:disabled {
-  opacity: .6;
-  cursor: not-allowed;
-}
-
-.order-notice {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  z-index: 10001;
-  width: min(420px, calc(100% - 32px));
-  padding: 20px 44px 20px 24px;
-  transform: translate(-50%, -50%);
-  background: var(--paper);
-  color: var(--brown);
-  border: 1px solid var(--gold);
-  border-top: 4px solid var(--terracotta);
-  box-shadow: 0 8px 28px rgba(48,32,23,.28);
-  text-align: center;
-  line-height: 1.6;
-}
-
-.order-notice[hidden] {
-  display: none;
-}
-
-.close-order-notice {
-  position: absolute;
-  top: 7px;
-  right: 9px;
-  padding: 0 5px;
-  background: transparent;
-  color: var(--brown);
-  border: 0;
-  font: 26px/1 Georgia, serif;
-  cursor: pointer;
-}
-
-.close-order-notice:hover {
-  color: var(--terracotta);
-}
-
-/* Photo zoom */
-
-#zoom-modal {
-  display: none;
-  position: fixed;
-  z-index: 9999;
-  inset: 0;
-  background: rgba(20,12,8,.94);
-  align-items: center;
-  justify-content: center;
-  padding: 18px;
-}
-
-#zoom-modal.open {
-  display: flex;
-}
-
-#zoom-modal img {
-  display: block;
-  max-width: 95vw;
-  max-height: 85vh;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-}
-
-#close-zoom {
-  position: absolute;
-  top: 12px;
-  right: 20px;
-  color: white;
-  background: transparent;
-  border: none;
-  font-size: 40px;
-  cursor: pointer;
-  z-index: 10000;
-}
-
-footer {
-  background: var(--brown);
-  color: var(--cream);
-  padding: 32px 15px;
-  text-align: center;
-  line-height: 2;
-  margin-top: 35px;
-}
-
-footer h2 {
-  color: #e6c99f;
-  font-size: 28px;
-}
-
-footer a { color: #e6c99f; }
-
-.footer-pattern {
-  color: #d3ad79;
-  letter-spacing: 8px;
-  font-size: 20px;
-}
-
-@media (min-width: 650px) {
-  .products {
-    grid-template-columns: repeat(4, minmax(0,1fr));
-  }
-
-  .hero h1 { font-size: 38px; }
-
-  .logo { font-size: 58px; }
-}
-</style>
-</head>
-
-<body>
-
-<a class="cart-count" id="cart-count" href="#cart" aria-live="polite" hidden>
-  Cart: <span id="cart-count-value">0</span> items
-</a>
-
-<header>
-  <h1 class="logo">মেহুল</h1>
-  <p class="tagline">MEHUL JEWELLERY</p>
-  <p class="header-bengali">ঐতিহ্যের ছোঁয়ায় নিজের সাজ</p>
-</header>
-
-<div class="promo">
-  ✦ A LITTLE GIFT FOR YOU — 5% SPECIAL OFFER ✦
-</div>
-
-<nav>
-  <a href="#home">Home</a>
-  <a href="#collections">Collections</a>
-  <a href="#earrings">Earrings</a>
-  <a href="#rings">Rings</a>
-  <a href="#necklaces">Necklaces</a>
-  <a href="#bangles">Churi & Bangle</a>
-  <a href="#rotonchur">Rotonchur</a>
-  <a href="#cart">Cart</a>
-  <a href="#contact">Contact</a>
-</nav>
-
-<section class="hero" id="home">
-  <h1>বাংলার ঐতিহ্যে, নিজের সাজে</h1>
-  <p>A little tradition, a little elegance.<br>
-  Jewellery that tells your story.</p>
-  <a class="button" href="#collections">EXPLORE COLLECTIONS</a>
-</section>
-
-<section class="section" id="collections">
-  <h2>Our Collections</h2>
-  <div class="decoration">❖ ✿ ❖</div>
-
-  <div class="categories">
-    <a class="category" href="#earrings">Earrings</a>
-    <a class="category" href="#rings">Rings</a>
-    <a class="category" href="#necklaces">Necklaces</a>
-    <a class="category" href="#bangles">Churi & Bangle</a>
-    <a class="category" href="#rotonchur">Rotonchur</a>
-  </div>
-</section>
-
-<!-- EARRINGS -->
-
-<section class="section" id="earrings">
-  <h2>Earrings Collection</h2>
-  <p class="section-subtitle">A little sparkle for every day</p>
-  <div class="decoration">❁ ❖ ❁</div>
-
-  <div class="products">
-
-    <div class="product">
-      <div class="photo-wrap">
-        <img src="images/IMG_0069.jpg"
-             alt="Mehul E01"
-             onclick="openZoom(this.src, this.alt)">
-      </div>
-      <h3>E01</h3>
-      <p class="price">৳180</p>
-      <p class="status">Available</p>
-      <button class="add-cart" onclick="addToCart('E01',180)">
-        ADD TO CART
-      </button>
-    </div>
-
-    <div class="product">
-      <div class="photo-wrap">
-        <img src="images/IMG_0071.jpg"
-             alt="Mehul E02"
-             onclick="openZoom(this.src, this.alt)">
-      </div>
-      <h3>E02</h3>
-      <p class="price">৳200</p>
-      <p class="status">Available</p>
-      <button class="add-cart" onclick="addToCart('E02',200)">
-        ADD TO CART
-      </button>
-    </div>
-
-    <div class="product">
-      <div class="photo-wrap">
-        <img src="images/IMG_0075.jpg"
-             alt="Mehul E03"
-             onclick="openZoom(this.src, this.alt)">
-      </div>
-      <h3>E03</h3>
-      <p class="price">৳180</p>
-      <p class="status">Available</p>
-      <button class="add-cart" onclick="addToCart('E03',180)">
-        ADD TO CART
-      </button>
-    </div>
-
-    <div class="product">
-      <div class="photo-wrap">
-        <img src="images/IMG_0077.jpg"
-             alt="Mehul E04"
-             onclick="openZoom(this.src, this.alt)">
-      </div>
-      <h3>E04</h3>
-      <p class="price">৳190</p>
-      <p class="status">Available</p>
-      <button class="add-cart" onclick="addToCart('E04',190)">
-        ADD TO CART
-      </button>
-    </div>
-
-  </div>
-</section>
-
-<!-- RINGS -->
-
-<section class="section" id="rings">
-  <h2>Rings Collection</h2>
-  <p class="section-subtitle">Little details, beautiful memories</p>
-  <div class="decoration">❁ ❖ ❁</div>
-
-  <div class="products">
-
-    <div class="product">
-      <div class="photo-wrap">
-        <img src="images/20.jpg" alt="Ring 20"
-             onclick="openZoom(this.src,this.alt)">
-      </div>
-      <h3>Ring 20</h3>
-      <p class="price">৳199</p>
-      <p class="status">Available</p>
-      <button class="add-cart" onclick="addToCart('Ring 20',199)">
-        ADD TO CART
-      </button>
-    </div>
-
-    <div class="product">
-      <div class="photo-wrap">
-        <img src="images/23.jpg" alt="Ring 23"
-             onclick="openZoom(this.src,this.alt)">
-      </div>
-      <h3>Ring 23</h3>
-      <p class="price">৳199</p>
-      <p class="status">Available</p>
-      <button class="add-cart" onclick="addToCart('Ring 23',199)">
-        ADD TO CART
-      </button>
-    </div>
-
-    <div class="product">
-      <div class="photo-wrap">
-        <img src="images/33.jpg" alt="Ring 33"
-             onclick="openZoom(this.src,this.alt)">
-      </div>
-      <h3>Ring 33</h3>
-      <p class="price">৳180</p>
-      <p class="status">Available</p>
-      <button class="add-cart" onclick="addToCart('Ring 33',180)">
-        ADD TO CART
-      </button>
-    </div>
-
-    <div class="product">
-      <div class="photo-wrap">
-        <img src="images/34.jpg" alt="Ring 34"
-             onclick="openZoom(this.src,this.alt)">
-      </div>
-      <h3>Ring 34</h3>
-      <p class="price">৳180</p>
-      <p class="status">Available</p>
-      <button class="add-cart" onclick="addToCart('Ring 34',180)">
-        ADD TO CART
-      </button>
-    </div>
-
-  </div>
-</section>
-
-<!-- NECKLACES -->
-
-<section class="section" id="necklaces">
-  <h2>Necklaces Collection</h2>
-  <p class="section-subtitle">Traditional beauty, timeless charm</p>
-  <div class="decoration">❁ ❖ ❁</div>
-
-  <div class="products">
-
-    <div class="product">
-      <div class="photo-wrap">
-        <span class="sold-out">SOLD OUT</span>
-        <img src="images/9216.jpg" alt="Neckpiece 9216"
-             onclick="openZoom(this.src,this.alt)">
-      </div>
-      <h3>Pitol Polished · 9216</h3>
-      <p class="price">৳250</p>
-      <p class="status">Sold Out</p>
-      <button class="add-cart" disabled>SOLD OUT</button>
-    </div>
-
-    <div class="product">
-      <div class="photo-wrap">
-        <img src="images/9224.jpg" alt="Neckpiece 9224"
-             onclick="openZoom(this.src,this.alt)">
-      </div>
-      <h3>Pitol Polished · 9224</h3>
-      <p class="price">৳250</p>
-      <p class="status">Available</p>
-      <button class="add-cart" onclick="addToCart('Neckpiece 9224',250)">
-        ADD TO CART
-      </button>
-    </div>
-
-    <div class="product">
-      <div class="photo-wrap">
-        <img src="images/9268.jpg" alt="Neckpiece 9268"
-             onclick="openZoom(this.src,this.alt)">
-      </div>
-      <h3>Diamond Cut · 9268</h3>
-      <p class="price">৳400</p>
-      <p class="status">Available</p>
-      <button class="add-cart" onclick="addToCart('Neckpiece 9268',400)">
-        ADD TO CART
-      </button>
-    </div>
-
-    <div class="product">
-      <div class="photo-wrap">
-        <img src="images/9283.jpg" alt="Neckpiece 9283"
-             onclick="openZoom(this.src,this.alt)">
-      </div>
-      <h3>Diamond Cut · 9283</h3>
-      <p class="price">৳400</p>
-      <p class="status">Available</p>
-      <button class="add-cart" onclick="addToCart('Neckpiece 9283',400)">
-        ADD TO CART
-      </button>
-    </div>
-
-    <div class="product">
-      <div class="photo-wrap">
-        <img src="images/9289.jpg" alt="Neckpiece 9289"
-             onclick="openZoom(this.src,this.alt)">
-      </div>
-      <h3>Diamond Cut · 9289</h3>
-      <p class="price">৳400</p>
-      <p class="status">Available</p>
-      <button class="add-cart" onclick="addToCart('Neckpiece 9289',400)">
-        ADD TO CART
-      </button>
-    </div>
-
-    <div class="product">
-      <div class="photo-wrap">
-        <img src="images/9292.jpg" alt="Neckpiece 9292"
-             onclick="openZoom(this.src,this.alt)">
-      </div>
-      <h3>Diamond Cut · 9292</h3>
-      <p class="price">৳400</p>
-      <p class="status">Available</p>
-      <button class="add-cart" onclick="addToCart('Neckpiece 9292',400)">
-        ADD TO CART
-      </button>
-    </div>
-
-  </div>
-</section>
-
-<!-- CHURI & BANGLE -->
-
-<section class="section" id="bangles">
-  <h2>Churi & Bangle Collection</h2>
-  <p class="section-subtitle">সাজে থাকুক বাঙালিয়ানার ছোঁয়া</p>
-  <div class="decoration">❁ ❖ ❁</div>
-
-  <div class="products">
-
-    <div class="product">
-      <div class="photo-wrap">
-        <img src="f86fff7f-ca33-4062-b4b9-cc9abd44a1f7.JPG"
-             alt="Mehul Bangle B01"
-             onclick="openZoom(this.src,this.alt)">
-      </div>
-      <h3>B01</h3>
-      <p class="price">৳200 (per pair)</p>
-      <p class="status">Available</p>
-      <button class="add-cart" onclick="addToCart('B01',200)">
-        ADD TO CART
-      </button>
-    </div>
-
-  </div>
-</section>
-
-<!-- ROTONCHUR -->
-
-<section class="section" id="rotonchur">
-  <h2>Rotonchur Collection</h2>
-  <p class="section-subtitle">A touch of traditional elegance</p>
-  <div class="decoration">❁ ❖ ❁</div>
-
-  <div class="products">
-
-    <div class="product">
-      <div class="photo-wrap">
-        <img src="21ef7bb5-bdc2-4bbd-91eb-de9a870718e0.JPG"
-             alt="Mehul Rotonchur R01"
-             onclick="openZoom(this.src,this.alt)">
-      </div>
-      <h3>R01</h3>
-      <p class="price">৳250</p>
-      <p class="status">Available</p>
-      <button class="add-cart" onclick="addToCart('R01',250)">
-        ADD TO CART
-      </button>
-    </div>
-
-  </div>
-</section>
-
-<!-- SHOPPING CART -->
-
-<section class="section" id="cart">
-  <h2>Your Shopping Cart</h2>
-  <div class="decoration">❁ ❖ ❁</div>
-
-  <div class="cart-section">
-
-    <div id="cart-items">
-      <p>Your cart is empty.</p>
-    </div>
-
-    <div class="cart-total">
-      Total: ৳<span id="cart-total">0</span>
-    </div>
-
-    <h3>Delivery Information</h3>
-
-    <form id="order-form">
-
-      <label>Full Name</label>
-      <input type="text" id="customer-name" required
-             placeholder="Enter your full name">
-
-      <label>Email Address</label>
-      <input type="email" id="customer-email" required
-             placeholder="Enter your email">
-
-      <label>Mobile Number</label>
-      <input type="tel" id="customer-phone" required
-             placeholder="01XXXXXXXXX">
-
-      <label>Full Delivery Address</label>
-      <textarea id="customer-address" required
-                placeholder="House, Road, Area, District"></textarea>
-
-      <label>Delivery Area</label>
-      <select id="delivery-area" required>
-        <option value="">Select your delivery area</option>
-        <option value="Inside Dhaka">Inside Dhaka — ৳70</option>
-        <option value="Outside Dhaka">Outside Dhaka — ৳140</option>
-      </select>
-
-      <p>Payment Method: Cash on Delivery</p>
-
-      <button class="checkout" type="submit">
-        CONFIRM MY ORDER
-      </button>
-
-    </form>
-  </div>
-</section>
-
-<!-- PHOTO ZOOM -->
-
-<div id="zoom-modal" onclick="closeZoomFromBackdrop(event)">
-  <button id="close-zoom" onclick="closeZoom()" aria-label="Close">
-    &times;
-  </button>
-  <img id="zoomed-photo" src="" alt="Enlarged jewellery photo">
-</div>
-
-<div class="order-notice" id="order-notice" role="status" aria-live="polite" hidden>
-  <span id="order-notice-message"></span>
-  <button class="close-order-notice" type="button" onclick="closeOrderNotice()" aria-label="Close notification">&times;</button>
-</div>
-
-<footer id="contact">
-  <div class="footer-pattern">❖ ✿ ❖</div>
-  <h2>মেহুল</h2>
-  <p>Uttara, Dhaka, Bangladesh</p>
-  <p>Instagram: @mehul_bd</p>
-
-  <a class="button"
-     href="https://www.instagram.com/mehul_bd/"
-     target="_blank">
-    CONTACT MEHUL
-  </a>
-
-  <p>© Mehul Jewellery</p>
-  <div class="footer-pattern">❖ ✿ ❖</div>
-</footer>
-
-<script>
-
-let cart = [];
-let orderNoticeTimeout;
-
-function addToCart(name, price) {
-  let item = cart.find(product => product.name === name);
-
-  if (item) {
-    item.quantity++;
-  } else {
-    cart.push({
-      name: name,
-      price: price,
-      quantity: 1
-    });
-  }
-
-  renderCart();
-}
-
-function showOrderNotice(message) {
-  const notice = document.getElementById("order-notice");
-  document.getElementById("order-notice-message").textContent = message;
-  notice.hidden = false;
-
-  clearTimeout(orderNoticeTimeout);
-  orderNoticeTimeout = setTimeout(() => {
-    notice.hidden = true;
-  }, 5000);
-}
-
-function closeOrderNotice() {
-  clearTimeout(orderNoticeTimeout);
-  document.getElementById("order-notice").hidden = true;
-}
-
-function renderCart() {
-  const cartItems = document.getElementById("cart-items");
-  const totalDisplay = document.getElementById("cart-total");
-  const cartCount = document.getElementById("cart-count");
-  const cartCountValue = document.getElementById("cart-count-value");
-
-  cartItems.innerHTML = "";
-  let total = 0;
-  const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
-
-  cartCountValue.textContent = itemCount;
-  cartCount.hidden = itemCount === 0;
-  cartCount.lastChild.textContent = itemCount === 1 ? " item" : " items";
-
-  if (cart.length === 0) {
-    cartItems.innerHTML = "<p>Your cart is empty.</p>";
-  }
-
-  cart.forEach((item, index) => {
-    total += item.price * item.quantity;
-
-    const row = document.createElement("div");
-    row.className = "cart-item";
-
-    const details = document.createElement("div");
-    details.innerHTML =
-      "<strong>" + item.name + "</strong><p>৳" +
-      item.price + " × " + item.quantity + "</p>";
-
-    const controls = document.createElement("div");
-    controls.className = "cart-controls";
-
-    const minus = document.createElement("button");
-    minus.type = "button";
-    minus.textContent = "−";
-    minus.onclick = () => changeQuantity(index, -1);
-
-    const count = document.createElement("span");
-    count.textContent = " " + item.quantity + " ";
-
-    const plus = document.createElement("button");
-    plus.type = "button";
-    plus.textContent = "+";
-    plus.onclick = () => changeQuantity(index, 1);
-
-    const remove = document.createElement("button");
-    remove.type = "button";
-    remove.textContent = "Remove";
-    remove.onclick = () => removeItem(index);
-
-    controls.append(minus, count, plus, remove);
-    row.append(details, controls);
-    cartItems.appendChild(row);
-  });
-
-  totalDisplay.textContent = total;
-}
-
-function changeQuantity(index, amount) {
-  cart[index].quantity += amount;
-
-  if (cart[index].quantity <= 0) {
-    cart.splice(index, 1);
-  }
-
-  renderCart();
-}
-
-function removeItem(index) {
-  cart.splice(index, 1);
-  renderCart();
-}
-
-// PRODUCT PHOTO ZOOM
-
-function openZoom(src, alt) {
-  const modal = document.getElementById("zoom-modal");
-  const image = document.getElementById("zoomed-photo");
-
-  image.src = src;
-  image.alt = alt;
-  modal.classList.add("open");
-  document.body.style.overflow = "hidden";
-}
-
-function closeZoom() {
-  const modal = document.getElementById("zoom-modal");
-
-  modal.classList.remove("open");
-  document.getElementById("zoomed-photo").src = "";
-  document.body.style.overflow = "";
-}
-
-function closeZoomFromBackdrop(event) {
-  if (event.target.id === "zoom-modal") {
-    closeZoom();
-  }
-}
-
-document.addEventListener("keydown", function(event) {
-  if (event.key === "Escape") {
-    closeZoom();
-  }
-});
-
-// Original Google Apps Script connection used by this store.
-
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzR3kN2WD_xTPPcdY7p_o2gSpYsB5b1KzLdJxCXN9lOaqkdiI0Os9OSFRkC__nehd4i/exec";
-
-document.getElementById("order-form").addEventListener("submit", async function(event) {
-
-  event.preventDefault();
-
-  if (cart.length === 0) {
-    showOrderNotice("Your cart is empty. Add an item before confirming your order.");
-    return;
-  }
-
-  const button = this.querySelector(".checkout");
-  button.disabled = true;
-  button.textContent = "PROCESSING...";
-
-  const payload = {
-    name: document.getElementById("customer-name").value.trim(),
-    email: document.getElementById("customer-email").value.trim(),
-    phone: document.getElementById("customer-phone").value.trim(),
-    address: document.getElementById("customer-address").value.trim(),
-    area: document.getElementById("delivery-area").value,
-    products: cart,
-    productTotal: cart.reduce(
-      (sum, item) => sum + item.price * item.quantity, 0
-    )
-  };
-
-  try {
-
-    await fetch(SCRIPT_URL, {
-      method: "POST",
-      mode: "no-cors",
-      headers: {
-        "Content-Type": "text/plain;charset=utf-8"
-      },
-      body: JSON.stringify(payload)
-    });
-
-    showOrderNotice("Your order request has been sent. We are checking your order.");
-
-    cart = [];
-    renderCart();
-    this.reset();
-
-  } catch (error) {
-
-    showOrderNotice("Unable to send your order. Please try again.");
-
-  } finally {
-
-    button.disabled = false;
-    button.textContent = "CONFIRM MY ORDER";
-
-  }
-
-});
-
-</script>
-
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>My 2027 Dream Planner</title>
+    <meta
+      name="claude:search"
+      content="A weekly study planner and habit tracker with an animated water glass and a points score. Tick daily tasks, fill the glass, note what you learned and track deadlines."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f0d9e4;
+        --card: #fff7fa;
+        --rose: #806c79;
+        --peach: #e4c6d3;
+        --sage: #806c79;
+        --ink: #16131f;
+        --water: #c1a0ac;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          color-scheme: dark;
+          --bg: #16131f;
+          --card: #262130;
+          --peach: #4a3f4b;
+          --ink: #f0d9e4;
+        }
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #16131f;
+        --card: #262130;
+        --peach: #4a3f4b;
+        --ink: #f0d9e4;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.5 Nunito,
+          sans-serif;
+      }
+      main {
+        max-width: 680px;
+        margin: auto;
+        padding: 20px 16px 40px;
+      }
+      h1,
+      h2,
+      .big {
+        font-family: "Baloo 2", cursive;
+        line-height: 1.2;
+        margin: 0;
+      }
+      h1 {
+        font-size: 2rem;
+      }
+      h2 {
+        font-size: 1.3rem;
+        margin-bottom: 8px;
+      }
+      section {
+        background: var(--card);
+        border-radius: 22px;
+        padding: 18px;
+        margin-top: 14px;
+        border: 2px solid var(--peach);
+      }
+      .days {
+        display: flex;
+        gap: 4px;
+        margin-top: 14px;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        border: 2px solid var(--sage);
+        background: transparent;
+        border-radius: 14px;
+        padding: 8px 12px;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible {
+        outline: 3px solid var(--rose);
+      }
+      .days button {
+        flex: 1;
+        padding: 8px 0;
+        font-weight: 700;
+      }
+      .days button[aria-pressed="true"] {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: var(--bg);
+      }
+      label.t {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        padding: 8px 0;
+      }
+      input[type="checkbox"] {
+        width: 22px;
+        height: 22px;
+        accent-color: var(--sage);
+        flex: none;
+      }
+      .water {
+        display: flex;
+        gap: 22px;
+        align-items: center;
+      }
+      .glass {
+        width: 100px;
+        height: 150px;
+        border: 4px solid var(--rose);
+        border-top: 0;
+        border-radius: 6px 6px 28px 28px;
+        overflow: hidden;
+        position: relative;
+        flex: none;
+      }
+      .fill {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 0;
+        background: var(--water);
+        transition: height 0.8s cubic-bezier(0.3, 1.4, 0.5, 1);
+      }
+      .fill:before {
+        content: "";
+        position: absolute;
+        top: -8px;
+        left: -50%;
+        width: 200%;
+        height: 16px;
+        background: radial-gradient(
+            circle at 10px -3px,
+            transparent 10px,
+            var(--water) 11px
+          )
+          0 0/30px 16px;
+        animation: wave 2s linear infinite;
+      }
+      .fill[style*="height: 0%"]:before {
+        display: none;
+      }
+      @keyframes wave {
+        to {
+          transform: translateX(30px);
+        }
+      }
+      .drop {
+        position: absolute;
+        left: 45px;
+        top: 0;
+        width: 10px;
+        height: 14px;
+        border-radius: 50% 50% 50% 50%/65% 65% 35% 35%;
+        background: var(--water);
+        animation: fall 0.5s ease-in forwards;
+      }
+      @keyframes fall {
+        to {
+          transform: translateY(130px);
+          opacity: 0;
+        }
+      }
+      .big {
+        font-size: 2.6rem;
+      }
+      #list li {
+        flex-direction: column;
+        text-align: center;
+        gap: 6px;
+        margin-top: 12px;
+        padding: 16px;
+        border-radius: 22px;
+        background: var(--peach);
+      }
+      .cd {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .cd u {
+        text-decoration: none;
+        background: var(--card);
+        border-radius: 16px;
+        padding: 8px 4px;
+        min-width: 66px;
+        font-size: 0.9rem;
+      }
+      .cd u em {
+        font-size: 2.4rem;
+        font-variant-numeric: tabular-nums;
+      }
+      #list span {
+        font:
+          800 1.3rem "Baloo 2",
+          cursive;
+        overflow-wrap: anywhere;
+      }
+      .cd {
+        font:
+          800 1.8rem/1.1 "Baloo 2",
+          cursive;
+      }
+      .cd em {
+        display: block;
+        font-style: normal;
+        font-size: 5rem;
+        line-height: 1;
+      }
+      #list button {
+        background: var(--card);
+      }
+      .bar {
+        height: 16px;
+        background: var(--peach);
+        border-radius: 9px;
+        overflow: hidden;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        width: 0;
+        background: var(--sage);
+        transition: width 0.6s;
+      }
+      .win {
+        animation: pop 0.6s;
+      }
+      @keyframes pop {
+        50% {
+          transform: scale(1.04);
+        }
+      }
+      textarea,
+      input[type="text"],
+      input[type="date"] {
+        width: 100%;
+        font: inherit;
+        color: inherit;
+        background: var(--bg);
+        border: 2px solid var(--peach);
+        border-radius: 12px;
+        padding: 8px;
+        margin: 2px 0 10px;
+      }
+      ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      li {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        padding: 6px 0;
+      }
+      li span {
+        flex: 1;
+      }
+      h1 {
+        text-align: center;
+        font-size: 2.3rem;
+        padding-top: 8px;
+      }
+      #week {
+        text-align: center;
+      }
+      h1:after {
+        content: "";
+        display: block;
+        width: 90px;
+        height: 8px;
+        border-radius: 9px;
+        margin: 8px auto;
+        background: linear-gradient(
+          90deg,
+          var(--rose) 33%,
+          var(--peach) 33% 66%,
+          var(--sage) 66%
+        );
+      }
+      h2 {
+        text-align: center;
+        margin-bottom: 12px;
+      }
+      section {
+        border-width: 1px;
+        padding: 22px 18px;
+        margin-top: 18px;
+      }
+      .days {
+        position: sticky;
+        top: env(safe-area-inset-top, 0px);
+        background: var(--bg);
+        padding: 8px 0;
+        z-index: 2;
+      }
+      label.t {
+        border-bottom: 1px dashed var(--peach);
+      }
+      label.t:last-child {
+        border: 0;
+      }
+      label.t:has(:checked) {
+        text-decoration: line-through;
+        opacity: 0.7;
+      }
+      #rt li {
+        margin-left: 6px;
+        padding: 8px 0 8px 18px;
+        border-left: 3px solid var(--peach);
+        position: relative;
+      }
+      #rt li:before {
+        content: "";
+        position: absolute;
+        left: -8px;
+        width: 13px;
+        height: 13px;
+        border-radius: 50%;
+        background: var(--sage);
+      }
+      section p > b:first-child {
+        font-family: "Baloo 2", cursive;
+      }
+      #score,
+      .water {
+        text-align: center;
+        justify-content: center;
+      }
+      #drink {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: var(--bg);
+      }
+      h1,
+      h2,
+      .big,
+      #list span,
+      .cd,
+      section p > b:first-child {
+        font-family: "Playfair Display", Georgia, serif;
+      }
+      h1 {
+        background:
+          radial-gradient(circle at 8% 25%, #f0d9e4 0 7px, transparent 8px),
+          radial-gradient(circle at 15% 65%, #c1a0ac 0 5px, transparent 6px),
+          radial-gradient(circle at 90% 30%, #c1a0ac 0 9px, transparent 10px),
+          radial-gradient(circle at 83% 75%, #f0d9e4 0 5px, transparent 6px),
+          linear-gradient(135deg, #16131f, #4a3f4b);
+        color: #f0d9e4;
+        border-radius: 26px;
+        padding: 34px 40px 16px;
+      }
+      #week {
+        margin-top: 10px;
+        font-style: italic;
+      }
+      section {
+        position: relative;
+        border: 0;
+        box-shadow: 0 6px 18px #4a3f4b26;
+        margin-top: 28px;
+        padding-top: 28px;
+      }
+      section:before {
+        content: "";
+        position: absolute;
+        top: -9px;
+        left: 50%;
+        width: 96px;
+        height: 20px;
+        transform: translateX(-50%) rotate(-3deg);
+        background: #c1a0ac;
+        opacity: 0.75;
+      }
+      h2 {
+        border-bottom: 1px solid var(--water);
+        padding-bottom: 8px;
+      }
+      .days button {
+        border-color: var(--water);
+        border-radius: 30px;
+      }
+      button {
+        border-radius: 30px;
+      }
+      textarea {
+        background: repeating-linear-gradient(
+          var(--card) 0 27px,
+          var(--peach) 27px 28px
+        );
+        line-height: 28px;
+        padding-top: 0;
+        background-attachment: local;
+      }
+      #score {
+        background: #4a3f4b;
+        color: #f0d9e4;
+      }
+      #score .bar {
+        background: #16131f;
+      }
+      #score .bar i {
+        background: #f0d9e4;
+      }
+      @media (min-width: 800px) {
+        main {
+          max-width: 940px;
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          column-gap: 20px;
+          align-items: start;
+        }
+        h1,
+        #week,
+        .days,
+        #score {
+          grid-column: 1/-1;
+        }
+      }
+      #month {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 5px;
+        text-align: center;
+      }
+      #month b {
+        aspect-ratio: 1;
+        display: grid;
+        place-items: center;
+        border-radius: 8px;
+        background: var(--peach);
+        font-size: 0.85rem;
+      }
+      #month b.some {
+        background: #b7ddb0;
+        color: #16131f;
+      }
+      #month b.full {
+        background: #3f7d4a;
+        color: #fff;
+      }
+      #month b.now {
+        box-shadow: 0 0 0 2px var(--ink);
+      }
+      input[type="time"],
+      select {
+        width: 100%;
+        font: inherit;
+        color: inherit;
+        background: var(--bg);
+        border: 2px solid var(--peach);
+        border-radius: 12px;
+        padding: 8px;
+        margin: 2px 0 10px;
+      }
+      summary {
+        cursor: pointer;
+        padding: 10px 0 6px;
+        font-weight: 700;
+      }
+      nav {
+        display: flex;
+        gap: 8px;
+        grid-column: 1/-1;
+        margin-top: 14px;
+      }
+      nav button {
+        flex: 1;
+        font-weight: 700;
+        background: var(--card);
+      }
+      nav button[aria-pressed="true"] {
+        background: #4a3f4b;
+        border-color: #4a3f4b;
+        color: #f0d9e4;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>My 2027 Dream Planner</h1>
+      <div id="week"></div>
+      <div class="days" id="days"></div>
+      <section id="score">
+        <h2>Points this week</h2>
+        <div class="big" id="pts">0</div>
+        <div class="bar"><i id="bar"></i></div>
+        <p id="msg" aria-live="polite"></p>
+      </section>
+      <section>
+        <h2 id="dname">Today</h2>
+        <p id="subj"></p>
+        <div id="tasks"></div>
+      </section>
+      <section>
+        <h2>Daily taskbar</h2>
+        <div class="bar"><i id="tbar"></i></div>
+        <p id="tcount"></p>
+        <div id="todo"></div>
+        <input
+          type="text"
+          id="new"
+          placeholder="Write a task"
+          aria-label="New task"
+        /><button id="addt">Add task</button>
+      </section>
+      <section>
+        <h2>Routine</h2>
+        <ul id="rt"></ul>
+      </section>
+      <section>
+        <h2>Roadmap</h2>
+        <p>
+          <b>Weeks 1 and 2:</b> Be in bed by 10 and do one morning session. Keep
+          the phone outside the room.
+        </p>
+        <p>
+          <b>Weeks 3 and 4:</b> Do two morning sessions. Check your screen time
+          every night.
+        </p>
+        <p>
+          <b>Week 5 onwards:</b> Add the third session if you are sleeping well.
+        </p>
+        <p>
+          <b>Bad day:</b> One session and prayers still count. Start again
+          tomorrow.
+        </p>
+      </section>
+      <section>
+        <h2>Consistency</h2>
+        <p id="mname"></p>
+        <div id="month"></div>
+        <p>Light green: you showed up. Dark green: every daily box ticked.</p>
+      </section>
+      <section>
+        <h2>Sleep log</h2>
+        <label>Bedtime the night before<input type="time" id="bed" /></label
+        ><label>Wake-up time<input type="time" id="wake" /></label>
+        <p id="slept"></p>
+      </section>
+      <section>
+        <h2>Subject progress</h2>
+        <select id="sub" aria-label="Subject"></select
+        ><input
+          type="text"
+          id="chap"
+          placeholder="Chapter name"
+          aria-label="Chapter name"
+        /><button id="addc">Add chapter</button>
+        <div id="subs"></div>
+      </section>
+      <section>
+        <h2>Water</h2>
+        <div class="water">
+          <div class="glass" id="glass">
+            <div class="fill" id="fill" style="height: 0%"></div>
+          </div>
+          <div>
+            <p id="wtext" aria-live="polite"></p>
+            <button id="drink">I drank a glass</button>
+            <button id="undo">Undo</button>
+          </div>
+        </div>
+      </section>
+      <section>
+        <h2>This day</h2>
+        <label
+          >Something new I learned<textarea
+            id="learn"
+            rows="2"
+          ></textarea></label
+        ><label>Fun and rest<textarea id="fun" rows="2"></textarea></label>
+      </section>
+      <section>
+        <h2>Friday check-in</h2>
+        <label>What went well<textarea id="good"></textarea></label
+        ><label>What was hard<textarea id="hard"></textarea></label
+        ><label>One thing I will change<textarea id="change"></textarea></label>
+      </section>
+      <section>
+        <h2>Exam countdown</h2>
+        <input
+          type="text"
+          id="task"
+          placeholder="Task or exam"
+          aria-label="Task or exam"
+        /><input type="date" id="due" aria-label="Due date" /><button id="add">
+          Start countdown
+        </button>
+        <ul id="list"></ul>
+      </section>
+    </main>
+    <script>
+      const $ = (id) => document.getElementById(id),
+        D = ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"],
+        N = [
+          "Saturday",
+          "Sunday",
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+        ];
+      const now = new Date(),
+        today = (now.getDay() + 1) % 7,
+        start = new Date(now);
+      start.setDate(now.getDate() - today);
+      const wk =
+        "w-" +
+        start.getFullYear() +
+        "-" +
+        (start.getMonth() + 1) +
+        "-" +
+        start.getDate();
+      const get = (k, d) => {
+        try {
+          return JSON.parse(localStorage.getItem(k)) || d;
+        } catch (e) {
+          return d;
+        }
+      };
+      const s = get(wk, { days: {}, notes: {} }),
+        dl = get("deadlines", []);
+      const save = () => {
+        try {
+          localStorage.setItem(wk, JSON.stringify(s));
+          localStorage.setItem("deadlines", JSON.stringify(dl));
+        } catch (e) {}
+      };
+      let sel = today;
+      const day = (i) =>
+        s.days[i] || (s.days[i] = { done: {}, water: 0, learn: "", fun: "" });
+      const tasks = (i) =>
+        i == 6
+          ? ["Light review", "Screen time under 1 hour", "In bed by 10"]
+          : [
+              "Morning study",
+              "School work or tutor prep",
+              "Web development",
+              "Screen time under 1 hour",
+              "In bed by 10",
+            ];
+      function month() {
+        const y = now.getFullYear(),
+          m = now.getMonth();
+        let h = D.map((d) => "<small>" + d + "</small>").join(""),
+          c = 0;
+        h += "<span></span>".repeat((new Date(y, m, 1).getDay() + 1) % 7);
+        for (let n = 1; n <= new Date(y, m + 1, 0).getDate(); n++) {
+          const t = new Date(y, m, n),
+            i = (t.getDay() + 1) % 7,
+            a = new Date(y, m, n - i),
+            k =
+              "w-" +
+              a.getFullYear() +
+              "-" +
+              (a.getMonth() + 1) +
+              "-" +
+              a.getDate(),
+            x = (k == wk ? s : get(k, { days: {} })).days[i];
+          let v = "";
+          if (x) {
+            const done = tasks(i).filter((q) => x.done[q]).length;
+            if (done == tasks(i).length) v = "full";
+            else if (done || x.water || (x.todo || []).some((q) => q.ok))
+              v = "some";
+          }
+          if (v) c++;
+          h +=
+            '<b class="' +
+            v +
+            (n == now.getDate() ? " now" : "") +
+            '">' +
+            n +
+            "</b>";
+        }
+        $("month").innerHTML = h;
+        $("mname").textContent =
+          now.toLocaleDateString("en-GB", { month: "long", year: "numeric" }) +
+          ": you showed up on " +
+          c +
+          (c == 1 ? " day" : " days");
+      }
+      function score() {
+        month();
+        let d = 0,
+          t = 0;
+        for (let i = 0; i < 7; i++) {
+          const x = day(i);
+          tasks(i).forEach((n) => {
+            t++;
+            if (x.done[n]) d++;
+          });
+          t++;
+          if (x.water >= 6) d++;
+        }
+        const p = Math.floor((d / t) * 100);
+        $("pts").textContent = p + " / 100";
+        $("bar").style.width = p + "%";
+        const won = p > 90;
+        $("msg").textContent = won
+          ? "🎉 You earned 200tk to spend on yourself!"
+          : "Score above 90 to earn 200tk for yourself. " +
+            (Math.floor(t * 0.91) + 1 - d) +
+            " more ticks to go.";
+        $("msg").textContent = won
+          ? $("msg").textContent
+          : "Score above 90 to earn 200tk for yourself. " +
+            (Math.ceil(t * 0.91) - d) +
+            " more ticks to go.";
+        $("score").classList.toggle("win", won);
+      }
+      function water() {
+        const w = day(sel).water;
+        $("fill").style.height = (Math.min(w, 6) / 6) * 92 + "%";
+        $("wtext").textContent =
+          w >= 6 ? w + " glasses. Your glass is full!" : w + " of 6 glasses";
+      }
+      function show() {
+        const x = day(sel);
+        $("dname").textContent = N[sel];
+        $("subj").textContent =
+          sel == 6
+            ? "Review one or two weak topics, then rest."
+            : [0, 2, 4].includes(sel)
+              ? "Subjects: Math, Physics, English"
+              : "Subjects: Chemistry, Statistics, Bangla and ICT";
+        $("tasks").innerHTML = "";
+        tasks(sel).forEach((n) => {
+          const l = document.createElement("label");
+          l.className = "t";
+          const c = document.createElement("input");
+          c.type = "checkbox";
+          c.checked = !!x.done[n];
+          c.onchange = () => {
+            x.done[n] = c.checked;
+            save();
+            score();
+          };
+          l.append(c, n);
+          $("tasks").append(l);
+        });
+        [...$("days").children].forEach((b, i) =>
+          b.setAttribute("aria-pressed", i == sel),
+        );
+        routine();
+        todos();
+        sleep();
+        $("learn").value = x.learn;
+        $("fun").value = x.fun;
+        water();
+      }
+      function todos() {
+        month();
+        const x = day(sel),
+          a = x.todo || (x.todo = []),
+          n = a.filter((t) => t.ok).length;
+        $("todo").innerHTML = "";
+        a.forEach((t) => {
+          const l = document.createElement("label");
+          l.className = "t";
+          const c = document.createElement("input");
+          c.type = "checkbox";
+          c.checked = t.ok;
+          c.onchange = () => {
+            t.ok = c.checked;
+            save();
+            todos();
+          };
+          l.append(c, t.n);
+          $("todo").append(l);
+        });
+        $("tbar").style.width = (a.length ? (n / a.length) * 100 : 0) + "%";
+        $("tcount").textContent = a.length
+          ? n + " of " + a.length + " done"
+          : "Add your first task for this day.";
+      }
+      $("addt").onclick = () => {
+        const v = $("new").value.trim();
+        if (!v) return;
+        day(sel).todo.push({ n: v, ok: false });
+        $("new").value = "";
+        save();
+        todos();
+      };
+      $("new").onkeydown = (e) => {
+        if (e.key == "Enter") $("addt").click();
+      };
+      function routine() {
+        const sub = [0, 2, 4].includes(sel)
+            ? ["Math", "Physics", "English"]
+            : ["Chemistry", "Statistics", "Bangla, then ICT"],
+          am = [
+            "5:40 Wake up, wash, prayer",
+            "6:00 to 6:50 Study: " + sub[0],
+            "7:00 to 7:50 Study: " + sub[1],
+            "8:00 to 8:45 Study: " + sub[2] + " (nap instead if very tired)",
+            "8:45 to 9:15 Free time or stretch",
+            "9:15 Shower and get ready",
+            "10:00 Japanese",
+            "10:30 Learn something new or a hobby",
+            "11:00 Lunch",
+            "11:50 Commute and school",
+          ],
+          pm = ["9:00 Web development", "9:40 Screens off", "10:00 Sleep"];
+        const r =
+          sel == 6
+            ? [
+                "6:00 Wake up, prayer",
+                "7:00 Light review, 1 to 2 hours",
+                "9:00 Breakfast",
+                "Daytime: rest, anime, friends, hobbies, Friday check-in",
+                "8:30 Dinner and relax",
+                ...pm,
+              ]
+            : sel == 0
+              ? [
+                  "6:00 Wake up, prayer",
+                  "6:30 Tutor prep, 2 hours: " + sub.join(", "),
+                  "8:30 Breakfast",
+                  "10:00 Shower and get ready",
+                  "10:30 Travel to tutor",
+                  "After tutoring: travel home, lunch, nap",
+                  "5:30 Hobbies or family time",
+                  "8:30 Dinner and relax",
+                  ...pm,
+                ]
+              : [
+                  ...am,
+                  ...([2, 4].includes(sel)
+                    ? [
+                        "5:30 Travel to tutor",
+                        "6:00 Tutoring until 7:30",
+                        "7:30 Travel home",
+                        "8:00 Dinner, prayer, rest",
+                      ]
+                    : [
+                        "5:30 Commute home",
+                        "6:00 Freshen up, dinner",
+                        "7:00 Tutoring until 8:30",
+                        "8:30 Prayer, rest or club work",
+                      ]),
+                  ...pm,
+                ];
+        $("rt").innerHTML = r.map((t) => "<li>" + t + "</li>").join("");
+      }
+      D.forEach((d, i) => {
+        const b = document.createElement("button");
+        b.textContent = d;
+        b.onclick = () => {
+          sel = i;
+          show();
+        };
+        $("days").append(b);
+      });
+      $("week").textContent =
+        "Week starting " +
+        start.toLocaleDateString("en-GB", {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        });
+      $("drink").onclick = () => {
+        day(sel).water++;
+        const d = document.createElement("div");
+        d.className = "drop";
+        $("glass").append(d);
+        setTimeout(() => d.remove(), 500);
+        water();
+        save();
+        score();
+      };
+      $("undo").onclick = () => {
+        const x = day(sel);
+        x.water = Math.max(0, x.water - 1);
+        water();
+        save();
+        score();
+      };
+      ["learn", "fun"].forEach(
+        (k) =>
+          ($(k).oninput = () => {
+            day(sel)[k] = $(k).value;
+            save();
+          }),
+      );
+      ["good", "hard", "change"].forEach((k) => {
+        $(k).value = s.notes[k] || "";
+        $(k).oninput = () => {
+          s.notes[k] = $(k).value;
+          save();
+        };
+      });
+      function left(d) {
+        let s = Math.floor((new Date(d + "T00:00") - Date.now()) / 1000);
+        if (s <= 0) return s > -86400 ? "Today" : "Date passed";
+        return [
+          ["days", 86400],
+          ["hours", 3600],
+          ["mins", 60],
+          ["secs", 1],
+        ]
+          .map(([n, v]) => {
+            const q = Math.floor(s / v);
+            s %= v;
+            return "<u><em>" + q + "</em>" + n + "</u>";
+          })
+          .join("");
+      }
+      setInterval(
+        () =>
+          document.querySelectorAll(".cd").forEach((c) => {
+            if (c.dataset.d) c.innerHTML = left(c.dataset.d);
+          }),
+        1000,
+      );
+      function list() {
+        $("list").innerHTML = "";
+        dl.sort((a, b) => (a.d || "9").localeCompare(b.d || "9"));
+        dl.forEach((d, i) => {
+          const li = document.createElement("li"),
+            sp = document.createElement("span"),
+            b = document.createElement("button");
+          sp.textContent = d.t + (d.d ? " (" + d.d + ")" : "");
+          const c = document.createElement("b");
+          c.className = "cd";
+          c.dataset.d = d.d || "";
+          c.innerHTML = d.d ? left(d.d) : "";
+          b.textContent = "Done";
+          b.onclick = () => {
+            dl.splice(i, 1);
+            save();
+            list();
+          };
+          li.append(sp, c, b);
+          $("list").append(li);
+        });
+      }
+      $("add").onclick = () => {
+        const t = $("task").value.trim();
+        if (!t || !$("due").value) {
+          $("task").placeholder = "Enter a name and a date";
+          return;
+        }
+        dl.push({ t, d: $("due").value });
+        $("task").value = "";
+        save();
+        list();
+      };
+      function sleep() {
+        const x = day(sel);
+        $("bed").value = x.bed || "";
+        $("wake").value = x.wake || "";
+        let t = "Enter both times to see your hours.";
+        if (x.bed && x.wake) {
+          const f = (v) => v.split(":")[0] * 60 + +v.split(":")[1],
+            m = (f(x.wake) - f(x.bed) + 1440) % 1440;
+          t =
+            "You slept " +
+            Math.floor(m / 60) +
+            " h " +
+            (m % 60) +
+            " min. Aim for 8 hours or more.";
+        }
+        $("slept").textContent = t;
+      }
+      ["bed", "wake"].forEach(
+        (k) =>
+          ($(k).onchange = () => {
+            day(sel)[k] = $(k).value;
+            save();
+            sleep();
+          }),
+      );
+      const S = [
+          "Bangla",
+          "English",
+          "Math",
+          "Physics",
+          "Chemistry",
+          "Statistics",
+          "ICT",
+        ],
+        ch = get("chapters", {});
+      S.forEach((n) => $("sub").add(new Option(n)));
+      const keep = () => {
+        try {
+          localStorage.setItem("chapters", JSON.stringify(ch));
+        } catch (e) {}
+      };
+      function chapters() {
+        $("subs").innerHTML = "";
+        S.forEach((n) => {
+          const a = ch[n] || [],
+            d = a.filter((q) => q.ok).length,
+            e = document.createElement("details");
+          e.open = open.has(n);
+          e.ontoggle = () => (e.open ? open.add(n) : open.delete(n));
+          e.innerHTML =
+            "<summary>" +
+            n +
+            ": " +
+            d +
+            " of " +
+            a.length +
+            ' chapters</summary><div class="bar"><i style="width:' +
+            (a.length ? (d / a.length) * 100 : 0) +
+            '%"></i></div>';
+          a.forEach((q) => {
+            const l = document.createElement("label");
+            l.className = "t";
+            const c = document.createElement("input");
+            c.type = "checkbox";
+            c.checked = q.ok;
+            c.onchange = () => {
+              q.ok = c.checked;
+              keep();
+              chapters();
+            };
+            l.append(c, q.n);
+            e.append(l);
+          });
+          $("subs").append(e);
+        });
+      }
+      const open = new Set();
+      $("addc").onclick = () => {
+        const v = $("chap").value.trim(),
+          n = $("sub").value;
+        if (!v) return;
+        (ch[n] || (ch[n] = [])).push({ n: v, ok: false });
+        open.add(n);
+        $("chap").value = "";
+        keep();
+        chapters();
+      };
+      show();
+      score();
+      list();
+      chapters();
+      const G = {
+          Today: [
+            "dname",
+            "Daily taskbar",
+            "Routine",
+            "Water",
+            "Sleep log",
+            "This day",
+          ],
+          Study: ["Exam countdown", "Subject progress", "Roadmap"],
+          Progress: ["Points this week", "Consistency", "Friday check-in"],
+        },
+        M = document.querySelector("main"),
+        all = [...M.querySelectorAll("section")],
+        nav = document.createElement("nav");
+      const find = (k) =>
+        all.find((e) => {
+          const h = e.querySelector("h2");
+          return h.id == k || h.textContent == k;
+        });
+      function tab(t) {
+        all.forEach((e) => (e.hidden = true));
+        G[t].forEach((k) => {
+          const e = find(k);
+          if (e) e.hidden = false;
+        });
+        $("days").style.display = t == "Today" ? "flex" : "none";
+        [...nav.children].forEach((b) =>
+          b.setAttribute("aria-pressed", b.textContent == t),
+        );
+      }
+      const order = Object.values(G).flat().map(find);
+      order.forEach((e) => e && M.append(e));
+      Object.keys(G).forEach((t) => {
+        const b = document.createElement("button");
+        b.textContent = t;
+        b.onclick = () => tab(t);
+        nav.append(b);
+      });
+      M.insertBefore(nav, $("days"));
+      tab("Today");
+    </script>
+  </body>
 </html>
